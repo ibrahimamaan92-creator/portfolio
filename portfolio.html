@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amaan Ibrahim — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream: #faf6f0;
+      --warm-white: #fffdf9;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --deep: #1a1208;
+      --brown: #3d2b1f;
+      --muted: #7a6a5a;
+      --accent: #b34a2c;
+      --film-red: #d94f35;
+      --border: rgba(201,168,76,0.22);
+      --shadow: 0 8px 40px rgba(26,18,8,0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--deep);
+      overflow-x: hidden;
+    }
+
+    /* ── Grain Overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: 0.4;
+    }
+
+    /* ── Filmstrip Top ── */
+    .filmstrip {
+      width: 100%; height: 28px;
+      background: var(--deep);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      gap: 0;
+    }
+    .filmstrip-holes {
+      display: flex; align-items: center;
+      gap: 18px; padding: 0 12px;
+      animation: slideFilm 12s linear infinite;
+      white-space: nowrap;
+    }
+    .filmstrip-holes span {
+      display: inline-block;
+      width: 14px; height: 10px;
+      border: 2px solid #444;
+      border-radius: 2px;
+      background: #111;
+      flex-shrink: 0;
+    }
+    @keyframes slideFilm {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,246,240,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--deep); letter-spacing: 0.01em;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 92vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 8vw;
+      gap: 4rem;
+      position: relative;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.12); border: 1px solid var(--border);
+      color: var(--gold); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 100px;
+      margin-bottom: 1.6rem;
+    }
+    .hero-tag::before { content: '🎬'; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      line-height: 1.08; font-weight: 900;
+      color: var(--deep); margin-bottom: 0.3rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 1.8vw, 1.4rem);
+      font-weight: 400; font-style: italic;
+      color: var(--muted); margin-bottom: 1.8rem;
+    }
+    .hero-desc {
+      font-size: 0.97rem; line-height: 1.78;
+      color: var(--brown); max-width: 440px;
+      margin-bottom: 2.4rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 28px; border-radius: 6px;
+      font-size: 0.86rem; font-weight: 500; letter-spacing: 0.04em;
+      cursor: pointer; text-decoration: none; transition: all 0.22s;
+    }
+    .btn-gold {
+      background: var(--gold); color: var(--deep);
+      border: 2px solid var(--gold);
+    }
+    .btn-gold:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,168,76,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--deep);
+      border: 2px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* ── Hero Visual ── */
+    .hero-visual {
+      position: relative;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .ticket-card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.4rem 2rem;
+      box-shadow: var(--shadow), 0 2px 0 var(--gold) inset;
+      width: 310px;
+      position: relative;
+      animation: floatCard 5s ease-in-out infinite;
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+    .ticket-divider {
+      margin: 1.2rem -2rem;
+      border: none; border-top: 2px dashed var(--border);
+      position: relative;
+    }
+    .ticket-divider::before, .ticket-divider::after {
+      content: '';
+      position: absolute; top: -10px;
+      width: 18px; height: 18px;
+      background: var(--cream); border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+    .ticket-divider::before { left: -11px; }
+    .ticket-divider::after { right: -11px; }
+    .ticket-label {
+      font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
+    }
+    .ticket-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--deep); font-weight: 700;
+    }
+    .ticket-row { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .ticket-badge {
+      background: var(--gold); color: var(--deep);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 100px; text-transform: uppercase;
+    }
+    .ticket-barcode {
+      display: flex; gap: 2px; align-items: flex-end;
+      height: 40px; margin-top: 0.6rem;
+    }
+    .ticket-barcode span {
+      display: block; background: var(--deep); width: 2px;
+      border-radius: 1px;
+    }
+    .floating-pill {
+      position: absolute;
+      background: var(--warm-white); border: 1px solid var(--border);
+      border-radius: 50px; padding: 8px 16px;
+      font-size: 0.78rem; font-weight: 500; color: var(--brown);
+      box-shadow: var(--shadow);
+    }
+    .pill-1 { top: -10px; right: -30px; animation: floatCard 4s 1s ease-in-out infinite; }
+    .pill-2 { bottom: 10px; left: -40px; animation: floatCard 4.5s 0.5s ease-in-out infinite; }
+
+    /* ── Section Base ── */
+    section { padding: 6rem 8vw; }
+    .section-eyebrow {
+      font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.7rem; display: flex; align-items: center; gap: 8px;
+    }
+    .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 5rem; align-items: center; margin-top: 3rem;
+    }
+    .about-avatar {
+      position: relative;
+    }
+    .avatar-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      position: relative; overflow: hidden;
+    }
+    .avatar-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(201,168,76,0.1) 100%);
+    }
+    .avatar-tag {
+      position: absolute; bottom: -16px; right: -16px;
+      background: var(--gold); color: var(--deep);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 10px 18px; border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+    }
+    .about-text p {
+      font-size: 1rem; line-height: 1.82; color: var(--brown);
+      margin-bottom: 1.2rem;
+    }
+    .about-stats {
+      display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap;
+    }
+    .stat { border-left: 3px solid var(--gold); padding-left: 1rem; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--deep);
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── Project ── */
+    .project-section { background: var(--warm-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .project-card {
+      margin-top: 3rem;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      box-shadow: var(--shadow);
+    }
+    .project-visual {
+      background: linear-gradient(135deg, #1a1208 0%, #2d1a0e 50%, #1a1208 100%);
+      min-height: 380px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 3rem;
+    }
+    .project-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.18) 0%, transparent 70%);
+    }
+    .cinema-icon {
+      font-size: 6rem;
+      filter: drop-shadow(0 0 40px rgba(201,168,76,0.5));
+      animation: glow 3s ease-in-out infinite;
+      position: relative; z-index: 1;
+    }
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 20px rgba(201,168,76,0.4)); }
+      50% { filter: drop-shadow(0 0 50px rgba(201,168,76,0.8)); }
+    }
+    .project-info { padding: 3rem 2.8rem; }
+    .project-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+      color: var(--gold); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 100px; margin-bottom: 1.2rem;
+    }
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; line-height: 1.2;
+      margin-bottom: 0.4rem;
+    }
+    .project-name em { font-style: italic; color: var(--gold); }
+    .project-desc {
+      font-size: 0.94rem; line-height: 1.75; color: var(--brown);
+      margin-bottom: 1.8rem;
+    }
+    .feature-list { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .feature-list li {
+      font-size: 0.88rem; color: var(--brown);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .feature-list li::before {
+      content: '✦'; color: var(--gold); font-size: 0.6rem; flex-shrink: 0;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem; margin-top: 3rem;
+    }
+    .skill-chip {
+      background: var(--warm-white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.4rem 1.6rem;
+      transition: all 0.22s; cursor: default;
+    }
+    .skill-chip:hover {
+      border-color: var(--gold); transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.18);
+    }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 0.6rem; }
+    .skill-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
+    .skill-level { font-size: 0.72rem; color: var(--muted); }
+
+    /* ── Contact ── */
+    .contact-section { text-align: center; }
+    .contact-links {
+      display: flex; justify-content: center; gap: 1.4rem;
+      flex-wrap: wrap; margin-top: 2.8rem;
+    }
+    .contact-card {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--warm-white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.6rem;
+      text-decoration: none; color: var(--deep);
+      font-size: 0.88rem; font-weight: 500;
+      transition: all 0.22s;
+    }
+    .contact-card:hover {
+      border-color: var(--gold); transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(201,168,76,0.2); color: var(--gold);
+    }
+    .contact-card .icon { font-size: 1.2rem; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2rem 5vw;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--muted);
+      background: var(--warm-white);
+    }
+    footer span { color: var(--gold); }
+
+    /* ── Animations ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+    .fade-up.d1 { animation-delay: 0.1s; }
+    .fade-up.d2 { animation-delay: 0.25s; }
+    .fade-up.d3 { animation-delay: 0.4s; }
+    .fade-up.d4 { animation-delay: 0.55s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 4rem 6vw; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-visual { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Filmstrip -->
+<div class="filmstrip">
+  <div class="filmstrip-holes">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Amaan<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div>
+    <div class="hero-tag fade-up d1">B.Tech CST · Sage University Indore</div>
+    <h1 class="hero-title fade-up d2">Amaan<br><em>Ibrahim</em></h1>
+    <p class="hero-subtitle fade-up d3">Developer & Cinephile at Heart</p>
+    <p class="hero-desc fade-up d3">
+      Building beautiful, meaningful digital experiences — from academic projects to platforms where cinema lovers can book their next obsession. Passionate about code, frames, and the stories in between.
+    </p>
+    <div class="hero-btns fade-up d4">
+      <a href="#project" class="btn btn-gold">View My Project →</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="ticket-card">
+      <div class="ticket-row">
+        <div>
+          <div class="ticket-label">Now Showing</div>
+          <div class="ticket-value">Cinephile Portal</div>
+        </div>
+        <div class="ticket-badge">4K</div>
+      </div>
+      <div class="ticket-row">
+        <div>
+          <div class="ticket-label">Developer</div>
+          <div class="ticket-value">Amaan Ibrahim</div>
+        </div>
+      </div>
+      <hr class="ticket-divider"/>
+      <div class="ticket-row">
+        <div>
+          <div class="ticket-label">Seat</div>
+          <div class="ticket-value">A-01</div>
+        </div>
+        <div>
+          <div class="ticket-label">Row</div>
+          <div class="ticket-value">Gold</div>
+        </div>
+        <div>
+          <div class="ticket-label">Date</div>
+          <div class="ticket-value">2025</div>
+        </div>
+      </div>
+      <div class="ticket-barcode">
+        <span style="height:85%"></span><span style="height:60%"></span><span style="height:100%"></span>
+        <span style="height:70%"></span><span style="height:90%"></span><span style="height:55%"></span>
+        <span style="height:100%"></span><span style="height:65%"></span><span style="height:80%"></span>
+        <span style="height:50%"></span><span style="height:95%"></span><span style="height:70%"></span>
+        <span style="height:85%"></span><span style="height:60%"></span><span style="height:100%"></span>
+        <span style="height:75%"></span><span style="height:90%"></span><span style="height:55%"></span>
+        <span style="height:100%"></span><span style="height:80%"></span>
+      </div>
+    </div>
+    <div class="floating-pill pill-1">🎥 Full Stack Dev</div>
+    <div class="floating-pill pill-2">🍿 Movie Booking</div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="section-eyebrow">Who I Am</div>
+  <h2 class="section-title">Crafting code with the<br>precision of a <em>director</em></h2>
+  <div class="about-grid">
+    <div class="about-avatar">
+      <div class="avatar-frame">🎬</div>
+      <div class="avatar-tag">CST · Batch 2025</div>
+    </div>
+    <div class="about-text">
+      <p>
+        I'm <strong>Amaan Ibrahim</strong>, a B.Tech Computer Science & Technology student at <strong>Sage University, Indore</strong>. I build digital products that blend clean engineering with thoughtful design — because great software, like great cinema, is about the experience.
+      </p>
+      <p>
+        My current flagship project is a <strong>movie ticket booking platform for cinephiles</strong> — people who don't just watch films, they live them. The platform is designed to celebrate the art of cinema while making the experience of discovering and booking tickets seamless and beautiful.
+      </p>
+      <p>
+        Whether I'm writing backend logic, crafting a UI, or debugging at 2 AM with a film playing in the background — I'm always all in.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-num">1+</div>
+          <div class="stat-label">Key Project</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Films Watched</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Passion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Project -->
+<section id="project" class="project-section">
+  <div class="section-eyebrow">Featured Project</div>
+  <h2 class="section-title">Built for those who<br><em>live</em> for the cinema</h2>
+  <div class="project-card">
+    <div class="project-visual">
+      <div class="cinema-icon">🎞️</div>
+    </div>
+    <div class="project-info">
+      <div class="project-tag">🎟️ Web Application</div>
+      <div class="project-name">CineBook —<br><em>For Cinephiles</em></div>
+      <p class="project-desc">
+        A premium movie ticket booking experience designed specifically for film lovers. Browse showtimes, explore curated cinephile picks, and book your seat — all in a platform that respects the art of cinema.
+      </p>
+      <ul class="feature-list">
+        <li>Browse movies, genres & certified classics</li>
+        <li>Real-time seat selection & booking flow</li>
+        <li>Cinephile-curated recommendations</li>
+        <li>Beautiful, immersive light-themed UI</li>
+        <li>Responsive across all devices</li>
+      </ul>
+      <div style="display:flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="https://github.com/ibrahimamaan92-creator" target="_blank" class="btn btn-gold">View on GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="section-eyebrow">Toolkit</div>
+  <h2 class="section-title">Technologies I<br><em>work with</em></h2>
+  <div class="skills-grid">
+    <div class="skill-chip">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">HTML & CSS</div>
+      <div class="skill-level">Foundation</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-icon">🟨</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-level">Core Language</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-level">Academic & Projects</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-level">Scripting & Logic</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL / Databases</div>
+      <div class="skill-level">Data Management</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-icon">🐙</div>
+      <div class="skill-name">Git & GitHub</div>
+      <div class="skill-level">Version Control</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">UI / UX Design</div>
+      <div class="skill-level">Aesthetic Focus</div>
+    </div>
+    <div class="skill-chip">
+      <div class="skill-icon">📱</div>
+      <div class="skill-name">Responsive Web</div>
+      <div class="skill-level">Mobile-First</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section">
+  <div class="section-eyebrow" style="justify-content: center;">Let's Connect</div>
+  <h2 class="section-title">Find me across<br>the <em>web</em></h2>
+  <p style="color: var(--muted); max-width: 460px; margin: 0 auto 0.5rem; font-size: 0.95rem; line-height: 1.7;">
+    Whether it's collaboration, feedback, or just talking films — I'm always a message away.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:ibrahimamaan92@gmail.com" class="contact-card">
+      <span class="icon">📧</span> ibrahimamaan92@gmail.com
+    </a>
+    <a href="https://github.com/ibrahimamaan92-creator" target="_blank" class="contact-card">
+      <span class="icon">🐙</span> GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/amaan-ibrahim-3b8a21372" target="_blank" class="contact-card">
+      <span class="icon">💼</span> LinkedIn
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Crafted with 🎬 & ☕ by <span>Amaan Ibrahim</span> · B.Tech CST · Sage University Indore · 2025</p>
+</footer>
+
+</body>
+</html>
